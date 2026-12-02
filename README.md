@@ -1,70 +1,95 @@
-# Getting Started with Create React App
+# React Checkpoint — First Contact with React
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small React application built for the GoMyCode **"First Contact with React"** checkpoint. The app is bootstrapped with **Create React App** and uses **React Bootstrap** components inside a **React fragment**.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- A React **fragment** (`<Fragment>`) wrapping the whole page
+- A wrapper `<div className="App">`
+- A responsive React Bootstrap **navbar**
+- A page **heading**
+- **Three cards** with titles, text, and buttons
+- Bootstrap CSS loaded through `src/index.js`, as described in the React Bootstrap documentation
 
-### `npm start`
+## Tech stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- [React](https://react.dev/) 19
+- [Create React App](https://create-react-app.dev/) (`react-scripts` 5)
+- [React Bootstrap](https://react-bootstrap.github.io/) 2
+- [Bootstrap](https://getbootstrap.com/) 5
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting started
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- [Node.js](https://nodejs.org/en) (includes npm)
+- [Visual Studio Code](https://code.visualstudio.com/) (recommended)
 
-### `npm run build`
+### Install and run
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Open [http://localhost:3000](http://localhost:3000) in your browser. The page reloads automatically when you edit a file.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Production build
 
-### `npm run eject`
+```bash
+npm run build
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The optimized files are written to the `build/` folder.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Project structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```text
+react-app/
+├── public/
+│   └── index.html
+├── src/
+│   ├── App.js              # App component (fragment, div.App, navbar, heading, cards)
+│   ├── index.js            # React entry point + Bootstrap CSS import
+│   └── reportWebVitals.js
+├── package.json
+└── README.md
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+As required by the exercise, every other file in `src/` was removed. The default `index.css` import was replaced with the Bootstrap stylesheet:
 
-## Learn More
+```js
+import 'bootstrap/dist/css/bootstrap.min.css';
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Implementation notes
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+`src/App.js` imports a fragment from React and the components needed from React Bootstrap:
 
-### Code Splitting
+```jsx
+import { Fragment } from 'react';
+import { Navbar, Nav, Container, Card, Button, Row, Col } from 'react-bootstrap';
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The component returns a `<Fragment>` containing `<div className="App">`. Inside that div, the navbar comes first, followed by the heading and three cards displayed in a responsive grid (one card per row on small screens, three per row on medium and larger screens).
 
-### Analyzing the Bundle Size
+The three cards are rendered from a small array with `Array.prototype.map()` so the JSX stays readable.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Exercise checklist
 
-### Making a Progressive Web App
+- [x] Create the app with `npx create-react-app react-app`
+- [x] Keep only `reportWebVitals.js` and `index.js` in `src/`
+- [x] Create `App.js` with all required imports, including React Bootstrap
+- [x] Install and import Bootstrap / React Bootstrap as documented
+- [x] Use a React fragment with a `<div className="App">` inside it
+- [x] Add a navbar, a heading, and three cards with React Bootstrap
+- [x] Run the project with `npm start`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## References
 
-### Advanced Configuration
+- [React documentation](https://react.dev/)
+- [React Bootstrap documentation](https://react-bootstrap.github.io/)
+- [React Bootstrap — Get Started](https://react-bootstrap.github.io/docs/getting-started/introduction)
+- [Create React App documentation](https://create-react-app.dev/)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+> Note: Create React App is deprecated and no longer the recommended way to start new React projects, but it is used here because the checkpoint explicitly requires it.
